@@ -1,0 +1,163 @@
+#content {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+}
+
+#light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 10%, rgba(255,255,255,0.4), transparent 70%);
+  animation: LightMove 15s ease-in-out infinite;
+}
+
+@keyframes LightMove {
+  0% { transform: translateX(0); opacity: 0.8; }
+  50% { transform: translateX(-50px); opacity: 0.4; }
+  100% { transform: translateX(0); opacity: 0.8; }
+}
+
+#bubbles {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.bubble {
+  position: absolute;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 50%;
+  animation: Rise 8s infinite ease-in;
+}
+
+.bubble:nth-child(1) { left: 15%; animation-delay: 0s; }
+.bubble:nth-child(2) { left: 40%; animation-delay: 2s; }
+.bubble:nth-child(3) { left: 60%; animation-delay: 4s; }
+.bubble:nth-child(4) { left: 80%; animation-delay: 6s; }
+.bubble:nth-child(5) { left: 50%; animation-delay: 1s; }
+
+@keyframes Rise {
+  0%   { transform: translateY(0) scale(1); opacity: 0.8; }
+  50%  { opacity: 1; }
+  100% { transform: translateY(-700px) scale(0.5); opacity: 0; }
+}
+
+#shark {
+  position: absolute;
+  left: 100px; top: 400px;
+  animation: Shark 10s linear infinite;
+}
+
+@keyframes Shark {
+  0%   { left: 100px; top: 400px; transform: scaleX(1); }
+  50%  { left: 600px; top: 200px; transform: scaleX(1); }
+  51%  { transform: scaleX(-1); }
+  100% { left: 100px; top: 400px; transform: scaleX(-1); }
+}
+
+#turtle {
+  position: absolute;
+  left: 200px; top: 450px;
+  animation: Turtle 12s linear infinite;
+}
+
+@keyframes Turtle {
+  0%   { left: 200px; top: 450px; transform: scaleX(1); }
+  50%  { left: 700px; top: 300px; transform: scaleX(1); }
+  51%  { transform: scaleX(-1); }
+  100% { left: 200px; top: 450px; transform: scaleX(-1); }
+}
+
+#diver1 {
+  position: absolute;
+  left: 100px; top: 200px;
+  animation: Diver1 8s ease-in-out infinite;
+}
+
+@keyframes Diver1 {
+  0%   { top: 200px; }
+  50%  { top: 400px; }
+  100% { top: 200px; }
+}
+
+#diver2 {
+  position: absolute;
+  left: 400px; top: 300px;
+  animation: Diver2 9s ease-in-out infinite;
+}
+
+@keyframes Diver2 {
+  0%   { top: 300px; }
+  50%  { top: 450px; }
+  100% { top: 300px; }
+}
+
+#diver3 {
+  position: absolute;
+  left: 700px; top: 350px;
+  animation: Diver3 10s ease-in-out infinite;
+}
+
+@keyframes Diver3 {
+  0%   { top: 350px; }
+  50%  { top: 200px; }
+  100% { top: 350px; }
+}
+
+#goldfish {
+  position: absolute;
+  left: 50px; top: 100px;
+  animation: Goldfish 12s linear infinite;
+}
+@keyframes Goldfish {
+  0%   { left: -150px; transform: scaleX(1); }
+  50%  { left: 700px; transform: scaleX(1); }
+  51%  { transform: scaleX(-1); }
+  100% { left: -150px; transform: scaleX(-1); }
+}
+
+#faintfish {
+  position: absolute;
+  left: 800px; top: 250px;
+  animation: Faintfish 14s linear infinite;
+}
+
+@keyframes Faintfish {
+  0%   { left: 800px; transform: scaleX(1); }
+  50%  { left: 200px; transform: scaleX(1); }
+  51%  { transform: scaleX(-1); }
+  100% { left: 800px; transform: scaleX(-1); }
+}
+
+#musicBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 10px 20px;
+  background: rgba(255,255,255,0.7);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+#musicBtn:hover {
+  background: rgba(255,255,255,0.9);
+}
+
+body {
+            background-size: cover; 
+            background-position: center center; 
+            background-repeat: no-repeat;
+            transition: background-image 0.7s ease-in-out;
+        }

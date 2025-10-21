@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hồ cá vui nhộn</title>
+    <link rel="stylesheet" href="mystyle.css" />
+  </head>
+  <body>
+    <div id="content">
+      <div id="light"></div>
+      <div id="bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+      </div>
+      <div id="diver1"><img src="images/diver1.png" alt="diver1" /></div>
+      <div id="diver2"><img src="images/diver2.png" alt="diver2" /></div>
+      <div id="diver3"><img src="images/diver3.png" alt="diver3" /></div>
+      <div id="shark"><img src="images/shark.png" alt="shark" /></div>
+      <div id="turtle"><img src="images/turtle.png" alt="turtle" /></div>
+      <div id="goldfish">
+        <img src="images/goldFishSchool.png" alt="goldfish" />
+      </div>
+      <div id="faintfish">
+        <img src="images/faintSchool.png" alt="faintfish" />
+      </div>
+      <button id="musicBtn">🎵 Bật/Tắt nhạc</button>
+      <audio id="bgMusic" loop>
+        <source src="audio/nhac_cuop_bien.mp3" type="audio/mp3" />
+        Trình duyệt của bạn không hỗ trợ âm thanh.
+      </audio>
+    </div>
+    <script>
+      const musicBtn = document.getElementById("musicBtn");
+      const bgMusic = document.getElementById("bgMusic");
+      musicBtn.addEventListener("click", function () {
+        if (bgMusic.paused) {
+          bgMusic.play();
+          musicBtn.innerHTML = "🎵 Tắt nhạc";
+        } else {
+          bgMusic.pause();
+          musicBtn.innerHTML = "🎵 Bật nhạc";
+        }
+      });
+    </script>
+    <button id="changeBgBtn">🖼️ Đổi Cảnh Nền</button>
+    <script>
+      const changeBgBtn = document.getElementById("changeBgBtn");
+      const backgroundImages = [
+        "images/sea1.jpg",
+        "images/sea2.jpg",
+        "images/sea3.jpg",
+        "images/sea4.jpg",
+      ];
+      let currentBgIndex = 0;
+      function changeBackground() {
+        currentBgIndex = (currentBgIndex + 1) % backgroundImages.length;
+        document.body.style.backgroundImage = `url('${backgroundImages[currentBgIndex]}')`;
+      }
+      changeBgBtn.addEventListener("click", changeBackground);
+      document.body.style.backgroundImage = `url('${backgroundImages[0]}')`;
+    </script>
+  </body>
+</html>
